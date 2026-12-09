@@ -1,12 +1,12 @@
 /* ============================================================
    Fake Tweet Webメーカー — スタイル (v2.0.0)
-   層構成: 1.フォント / 2.デザイントークン / 3.ベース /
-           4.レイアウト / 5.コンポーネント / 6.レスポンシブ
+   層構成: フォント / デザイントークン / ベース /
+           レイアウト / コンポーネント / レスポンシブ
    ダーク基調（既定）／ライトの2テーマを CSS 変数で切り替える。
    描画用フォント（Canvas の NotoJP / NotoJPBold）もここで宣言する。
    ============================================================ */
 
-/* ---------- 1. フォント ---------- */
+/* ---------- 🔤 フォント ---------- */
 @font-face {
   font-family: "NotoJPBold";
   src: url("fonts/NotoSansJP-Bold.ttf") format("truetype");
@@ -18,7 +18,7 @@
   font-display: swap;
 }
 
-/* ---------- 2. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -60,7 +60,7 @@
   color-scheme: light;
 }
 
-/* ---------- 3. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -105,7 +105,7 @@ a {
   top: 10px;
 }
 
-/* ---------- 4. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .wrap {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -120,8 +120,8 @@ a {
   padding-bottom: 28px;
 }
 
-/* ---------- 5. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🔝 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -181,7 +181,7 @@ a {
   display: none;
 }
 
-/* ヒーロー */
+/* 📰 ヒーロー */
 .hero {
   padding: 36px 20px 8px;
 }
@@ -227,7 +227,7 @@ h1 {
   margin: 4px 0 8px;
 }
 
-/* パネル */
+/* 🪟 パネル */
 .panel {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -257,7 +257,7 @@ h1 {
   margin-top: 0;
 }
 
-/* アバターのドロップゾーン */
+/* 📂 アバターのドロップゾーン */
 .drop-zone {
   border: 1.5px dashed var(--muted);
   border-radius: 14px;
@@ -324,7 +324,7 @@ h1 {
   word-break: break-all;
 }
 
-/* 入力欄 */
+/* 📝 入力欄 */
 .field {
   display: block;
   margin-bottom: 14px;
@@ -355,7 +355,7 @@ textarea {
   resize: vertical;
   min-height: 120px;
 }
-/* プレースホルダはブラウザ既定色だと薄いため補助文字色で明示する（両テーマでコントラスト4.5以上） */
+/* 📝 プレースホルダはブラウザ既定色だと薄いため補助文字色で明示する（両テーマでコントラスト4.5以上） */
 input[type="text"]::placeholder,
 input[type="number"]::placeholder,
 textarea::placeholder {
@@ -404,7 +404,7 @@ textarea:focus {
   gap: 10px;
 }
 
-/* ボタンとステータス */
+/* 🔘 ボタンとステータス */
 .actions {
   display: flex;
   gap: 10px;
@@ -433,7 +433,7 @@ textarea:focus {
   border-color: var(--accent);
 }
 .btn-primary {
-  /* 白文字とのコントラスト4.5:1以上を確保した濃いめのグラデーション */
+  /* 🎨 白文字とのコントラスト4.5:1以上を確保した濃いめのグラデーション */
   background: linear-gradient(92deg, var(--accent-strong), var(--accent-2-strong));
   color: #ffffff;
   border-color: transparent;
@@ -467,7 +467,7 @@ textarea:focus {
   color: var(--danger);
 }
 
-/* プレビュー */
+/* 👀 プレビュー */
 .canvas-wrap {
   position: relative;
   background: #000;
@@ -502,7 +502,7 @@ textarea:focus {
   margin: 16px 0 0;
 }
 
-/* 隠し機能パネル */
+/* 🪟 隠し機能パネル */
 .secret-panel {
   margin-top: 18px;
   padding: 14px;
@@ -538,7 +538,7 @@ textarea:focus {
   color: var(--accent-strong);
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 🔻 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   color: var(--muted);
   font-size: 13px;
@@ -577,7 +577,7 @@ textarea:focus {
   color: var(--text);
 }
 
-/* ---------- 6. レスポンシブ ---------- */
+/* ---------- 📱 レスポンシブ ---------- */
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;

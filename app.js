@@ -1,6 +1,6 @@
 "use strict";
 // ==========================================
-// Fake Tweet Webメーカー — 画面配線
+// 🖥️ Fake Tweet Webメーカー — 画面配線
 // 描画の純ロジックは js/render-core.js（NisetsuiCore）に分離してある。
 // すべてクライアントサイドで処理し、入力内容はサーバーに送信しない
 // （隠し機能の Discord アイコン取得を使う場合のみ、ユーザーIDが照会先APIに送られる）。
@@ -8,7 +8,7 @@
 
 var Core = NisetsuiCore;
 
-// Canvas 生成 factory（render-core へ渡す）
+// 🎨 Canvas 生成 factory（render-core へ渡す）
 function createCanvas(width, height) {
   var c = document.createElement("canvas");
   if (width) c.width = width;
@@ -17,10 +17,10 @@ function createCanvas(width, height) {
 }
 
 // ==========================================
-// 1. フォント
+// 🔤 フォント
 // ==========================================
 var fontsPromise = null;
-// 描画用フォント（同梱の Noto Sans JP）を読み込む
+// 🔤 描画用フォント（同梱の Noto Sans JP）を読み込む
 function ensureFonts() {
   if (fontsPromise) return fontsPromise;
   var regular = new FontFace("NotoJP", 'url("fonts/NotoSansJP-Regular.ttf")');
@@ -37,7 +37,7 @@ function ensureFonts() {
 }
 
 // ==========================================
-// 2. UI 状態と要素
+// 🗂️ UI 状態と要素
 // ==========================================
 var els = {};
 var state = {
@@ -47,18 +47,18 @@ var state = {
   downloadUrl: null,
 };
 
-// 要素を id で取得する
+// 🧩 要素を id で取得する
 function $(id) {
   return document.getElementById(id);
 }
 
-// ステータス表示を更新する
+// 👀 ステータス表示を更新する
 function setStatus(msg, isError) {
   els.status.textContent = msg;
   els.status.classList.toggle("error", !!isError);
 }
 
-// 文字数カウンタを更新し、上限内かどうかを返す
+// 🔢 文字数カウンタを更新し、上限内かどうかを返す
 function updateCharCount() {
   var len = Core.codePointLength(els.tweetText.value);
   els.charCount.textContent = String(len);
@@ -69,9 +69,9 @@ function updateCharCount() {
 }
 
 // ==========================================
-// 3. アバター入力
+// 👤 アバター入力
 // ==========================================
-// アバタープレビューの頭文字を更新する（画像未設定時のみ）
+// 🖼️ アバタープレビューの頭文字を更新する（画像未設定時のみ）
 function updateAvatarPreviewInitial() {
   if (state.avatarImage) return;
   var name = els.displayName.value.trim();
@@ -82,7 +82,7 @@ function updateAvatarPreviewInitial() {
   if (img) img.remove();
 }
 
-// アバター画像を設定する
+// 🖼️ アバター画像を設定する
 function setAvatarImage(img, fileName) {
   state.avatarImage = img;
   els.clearAvatarBtn.disabled = false;
@@ -98,7 +98,7 @@ function setAvatarImage(img, fileName) {
   }
 }
 
-// アバター画像を消してプレースホルダに戻す
+// 🖼️ アバター画像を消してプレースホルダに戻す
 function clearAvatar() {
   state.avatarImage = null;
   if (state.avatarObjectUrl) {
@@ -114,7 +114,7 @@ function clearAvatar() {
   updateAvatarPreviewInitial();
 }
 
-// アバター画像ファイルを受け取って読み込む
+// 📥 アバター画像ファイルを受け取って読み込む
 function loadAvatarFile(file) {
   if (!file) return;
   if (!file.type || file.type.indexOf("image/") !== 0) {
@@ -136,14 +136,14 @@ function loadAvatarFile(file) {
 }
 
 // ==========================================
-// 4. 生成
+// ✨ 生成
 // ==========================================
-// カウント欄の数値を読む（空欄・不正値は既定値）
+// 🔢 カウント欄の数値を読む（空欄・不正値は既定値）
 function parseCount(input, fallback) {
   return Core.parseCountValue(input ? input.value : "", fallback);
 }
 
-// ツイート画像を生成して表示する
+// 🖼️ ツイート画像を生成して表示する
 async function generate() {
   var ok = updateCharCount();
   var text = els.tweetText.value;
@@ -215,12 +215,12 @@ async function generate() {
   }
 }
 
-// 数値を2桁の文字列にする
+// 🔤 数値を2桁の文字列にする
 function pad2(n) {
   return String(n).padStart(2, "0");
 }
 
-// 日時欄を現在時刻にする
+// 🕐 日時欄を現在時刻にする
 function setDateToNow() {
   var now = new Date();
   els.tweetDate.value =
@@ -235,7 +235,7 @@ function setDateToNow() {
     pad2(now.getMinutes());
 }
 
-// サンプル内容を入力して生成する
+// 📝 サンプル内容を入力して生成する
 function fillSample() {
   els.displayName.value = "まぶ";
   els.username.value = "xx_mabu_xx";
@@ -250,7 +250,7 @@ function fillSample() {
   generate();
 }
 
-// 画面の要素取得とイベント配線を行う
+// 🖥️ 画面の要素取得とイベント配線を行う
 function init() {
   els.dropZone = $("dropZone");
   els.avatarInput = $("avatarInput");
@@ -276,12 +276,12 @@ function init() {
   els.emptyHint = $("emptyHint");
   els.status = $("statusMsg");
 
-  // 初期表示は背景色で塗っておく
+  // 🎨 初期表示は背景色で塗っておく
   var ctx = els.canvas.getContext("2d");
   ctx.fillStyle = Core.BG;
   ctx.fillRect(0, 0, els.canvas.width, els.canvas.height);
 
-  // アバターのドロップゾーン（クリック・キー・ドラッグ＆ドロップ）
+  // 👤 アバターのドロップゾーン（クリック・キー・ドラッグ＆ドロップ）
   els.dropZone.addEventListener("click", function () {
     els.avatarInput.click();
   });
@@ -337,27 +337,27 @@ function init() {
 }
 
 // ==========================================
-// 5. 隠し機能: Discord アイコン取得
+// 🤫 隠し機能: Discord アイコン取得
 // ==========================================
-// 通常の画面には出ないパネル。出し方：(1) キーボードで「discord」と打つ
+// ⌨️ 通常の画面には出ないパネル。出し方：(1) キーボードで「discord」と打つ
 // (2) フッターのクレジットを2秒以内に5回タップ (3) URL パラメータ ?uid=<ユーザーID>
 // ユーザー情報の照会には外部API (japi.rest) を使い、画像は Discord CDN から直接読み込む。
 // 照会に送られるのは入力したユーザーIDだけ。
 
-// 隠しパネルのステータス表示を更新する
+// 💬 隠しパネルのステータス表示を更新する
 function setSecretStatus(msg, isError) {
   els.secretStatus.textContent = msg;
   els.secretStatus.classList.toggle("error", !!isError);
 }
 
-// 隠しパネルの表示を切り替える
+// 👀 隠しパネルの表示を切り替える
 function toggleSecretPanel(show) {
   var willShow = typeof show === "boolean" ? show : els.secretPanel.hidden;
   els.secretPanel.hidden = !willShow;
   if (willShow) els.secretUserId.focus();
 }
 
-// Discord のユーザー情報を照会してアイコンを設定する
+// 🖼️ Discord のユーザー情報を照会してアイコンを設定する
 async function fetchDiscordAvatar() {
   var id = els.secretUserId.value.trim();
   if (!/^\d{17,20}$/.test(id)) {
@@ -406,7 +406,7 @@ async function fetchDiscordAvatar() {
   img.src = Core.discordAvatarUrl(data, 1024);
 }
 
-// 隠し機能の配線を行う
+// 🔌 隠し機能の配線を行う
 function initSecret() {
   els.secretPanel = $("secretPanel");
   els.secretUserId = $("secretUserId");
@@ -437,7 +437,7 @@ function initSecret() {
     }
   });
 
-  // フッターのクレジットを2秒以内に5回タップでも開閉する
+  // 👆 フッターのクレジットを2秒以内に5回タップでも開閉する
   var taps = [];
   var trigger = $("secretTrigger");
   if (trigger) {
@@ -454,7 +454,7 @@ function initSecret() {
     });
   }
 
-  // ?uid=<ユーザーID> があれば自動で照会する
+  // 🌐 ?uid=<ユーザーID> があれば自動で照会する
   var uid = new URLSearchParams(location.search).get("uid");
   if (uid && /^\d{17,20}$/.test(uid)) {
     els.secretUserId.value = uid;
@@ -464,16 +464,16 @@ function initSecret() {
 }
 
 // ==========================================
-// 6. テーマ (ダーク/ライト)
+// 🌙 テーマ (ダーク/ライト)
 // ==========================================
-// 既定はダーク。<head> のインラインスクリプトが保存済みテーマを先に反映し、
+// 🌙 既定はダーク。<head> のインラインスクリプトが保存済みテーマを先に反映し、
 // ここではトグルボタンの配線と、未保存時の data-theme 補完だけを行う。
 // 保存キーは "nisetsui-theme"（他の保存データには触れない）。
 (function initTheme() {
   var root = document.documentElement;
   if (!root || !root.getAttribute || !root.setAttribute) return;
   function apply(theme) {
-    // テーマ切り替えボタンのアイコンは CSS が data-theme に応じて出し分ける
+    // 🌙 テーマ切り替えボタンのアイコンは CSS が data-theme に応じて出し分ける
     root.setAttribute("data-theme", theme);
   }
   var current = root.getAttribute("data-theme");
@@ -493,7 +493,7 @@ function initSecret() {
       try {
         localStorage.setItem("nisetsui-theme", next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }
