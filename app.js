@@ -26,8 +26,12 @@ function ensureFonts() {
   var regular = new FontFace("NotoJP", 'url("fonts/NotoSansJP-Regular.ttf")');
   var bold = new FontFace("NotoJPBold", 'url("fonts/NotoSansJP-Bold.ttf")');
   fontsPromise = Promise.all([
-    regular.load().then(function (f) { document.fonts.add(f); }),
-    bold.load().then(function (f) { document.fonts.add(f); })
+    regular.load().then(function (f) {
+      document.fonts.add(f);
+    }),
+    bold.load().then(function (f) {
+      document.fonts.add(f);
+    }),
   ]);
   return fontsPromise;
 }
@@ -40,11 +44,13 @@ var state = {
   avatarImage: null,
   avatarObjectUrl: null,
   generated: false,
-  downloadUrl: null
+  downloadUrl: null,
 };
 
 // 要素を id で取得する
-function $(id) { return document.getElementById(id); }
+function $(id) {
+  return document.getElementById(id);
+}
 
 // ステータス表示を更新する
 function setStatus(msg, isError) {
@@ -168,19 +174,22 @@ async function generate() {
     var date = els.tweetDate.value ? new Date(els.tweetDate.value) : new Date();
     if (isNaN(date.getTime())) date = new Date();
     var avatar = state.avatarImage || Core.fallbackAvatar(displayName, createCanvas);
-    var rendered = Core.renderTweetImage({
-      text: text,
-      displayName: displayName,
-      username: username,
-      date: date,
-      counts: {
-        replies: parseCount(els.cntReplies, Core.DEFAULT_COUNTS.replies),
-        retweets: parseCount(els.cntRetweets, Core.DEFAULT_COUNTS.retweets),
-        likes: parseCount(els.cntLikes, Core.DEFAULT_COUNTS.likes),
-        views: parseCount(els.cntViews, Core.DEFAULT_COUNTS.views)
+    var rendered = Core.renderTweetImage(
+      {
+        text: text,
+        displayName: displayName,
+        username: username,
+        date: date,
+        counts: {
+          replies: parseCount(els.cntReplies, Core.DEFAULT_COUNTS.replies),
+          retweets: parseCount(els.cntRetweets, Core.DEFAULT_COUNTS.retweets),
+          likes: parseCount(els.cntLikes, Core.DEFAULT_COUNTS.likes),
+          views: parseCount(els.cntViews, Core.DEFAULT_COUNTS.views),
+        },
+        avatar: avatar,
       },
-      avatar: avatar
-    }, createCanvas);
+      createCanvas,
+    );
     var ctx = els.canvas.getContext("2d");
     els.canvas.width = rendered.width;
     els.canvas.height = rendered.height;
@@ -207,14 +216,23 @@ async function generate() {
 }
 
 // 数値を2桁の文字列にする
-function pad2(n) { return String(n).padStart(2, "0"); }
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
 
 // 日時欄を現在時刻にする
 function setDateToNow() {
   var now = new Date();
   els.tweetDate.value =
-    now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) +
-    "T" + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+    now.getFullYear() +
+    "-" +
+    pad2(now.getMonth() + 1) +
+    "-" +
+    pad2(now.getDate()) +
+    "T" +
+    pad2(now.getHours()) +
+    ":" +
+    pad2(now.getMinutes());
 }
 
 // サンプル内容を入力して生成する
@@ -264,7 +282,9 @@ function init() {
   ctx.fillRect(0, 0, els.canvas.width, els.canvas.height);
 
   // アバターのドロップゾーン（クリック・キー・ドラッグ＆ドロップ）
-  els.dropZone.addEventListener("click", function () { els.avatarInput.click(); });
+  els.dropZone.addEventListener("click", function () {
+    els.avatarInput.click();
+  });
   els.dropZone.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -307,7 +327,9 @@ function init() {
   initSecret();
 
   ensureFonts()
-    .then(function () { setStatus("準備できました。入力して「画像を生成」を押してください。", false); })
+    .then(function () {
+      setStatus("準備できました。入力して「画像を生成」を押してください。", false);
+    })
     .catch(function (err) {
       console.error(err);
       setStatus("フォントの読み込みに失敗しました。再読み込みしてください。", true);
@@ -368,7 +390,12 @@ async function fetchDiscordAvatar() {
     els.username.value = data.username || "";
     els.secretAvatarLink.href = fullUrl;
     els.secretLinks.hidden = false;
-    setSecretStatus("「" + (data.global_name || data.username) + "」のアイコンを設定しました。表示名とユーザー名も反映しています。", false);
+    setSecretStatus(
+      "「" +
+        (data.global_name || data.username) +
+        "」のアイコンを設定しました。表示名とユーザー名も反映しています。",
+      false,
+    );
     setStatus("Discord のアイコンを読み込みました。「画像を生成」を押してください。", false);
     els.secretFetchBtn.disabled = false;
   };
@@ -416,7 +443,9 @@ function initSecret() {
   if (trigger) {
     trigger.addEventListener("click", function () {
       var now = Date.now();
-      taps = taps.filter(function (t) { return now - t < 2000; });
+      taps = taps.filter(function (t) {
+        return now - t < 2000;
+      });
       taps.push(now);
       if (taps.length >= 5) {
         toggleSecretPanel();
@@ -449,7 +478,11 @@ function initSecret() {
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem("nisetsui-theme"); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem("nisetsui-theme");
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -457,7 +490,11 @@ function initSecret() {
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem("nisetsui-theme", next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem("nisetsui-theme", next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

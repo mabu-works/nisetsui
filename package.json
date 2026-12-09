@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "check": "node --check app.js && node --check js/render-core.js && node --check sw.js",
-    "test": "node --test test/render-core.test.js"
+    "test": "node --test tests/render-core.test.js"
   },
-  "version": "2.0.0"
+  "version": "2.0.1"
 }

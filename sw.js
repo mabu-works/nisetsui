@@ -3,7 +3,7 @@
 // フォント含め殻をキャッシュしてオフラインでも動くようにする。
 // ==========================================
 
-const CACHE = "nisetsui-v2";
+const CACHE = "nisetsui-v2.0.1";
 const CORE = [
   "/",
   "/index.html",
@@ -20,16 +20,20 @@ const CORE = [
 // インストール時に殻をキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting()),
   );
 });
 
 // 古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
+    caches
+      .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -51,6 +55,6 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => hit);
       return hit || network;
-    })
+    }),
   );
 });

@@ -9,7 +9,6 @@
 // ==========================================
 
 var NisetsuiCore = (function () {
-
   // ==========================================
   // 1. レイアウト定数
   // ==========================================
@@ -54,15 +53,17 @@ var NisetsuiCore = (function () {
     if (v < 10000) return v.toLocaleString("ja-JP");
     if (v < 100000000) {
       var man = v / 10000;
-      var s1 = man >= 10
-        ? String(Math.round(man))
-        : (Math.round(man * 10) / 10).toFixed(1).replace(/\.0$/, "");
+      var s1 =
+        man >= 10
+          ? String(Math.round(man))
+          : (Math.round(man * 10) / 10).toFixed(1).replace(/\.0$/, "");
       return s1 + "万";
     }
     var oku = v / 100000000;
-    var s2 = oku >= 10
-      ? String(Math.round(oku))
-      : (Math.round(oku * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    var s2 =
+      oku >= 10
+        ? String(Math.round(oku))
+        : (Math.round(oku * 10) / 10).toFixed(1).replace(/\.0$/, "");
     return s2 + "億";
   }
 
@@ -75,7 +76,7 @@ var NisetsuiCore = (function () {
       day: "numeric",
       hour: "numeric",
       minute: "2-digit",
-      hour12: true
+      hour12: true,
     }).formatToParts(date);
     function pick(type) {
       for (var i = 0; i < parts.length; i++) {
@@ -83,14 +84,26 @@ var NisetsuiCore = (function () {
       }
       return "";
     }
-    return pick("dayPeriod") + pick("hour") + ":" + pick("minute") + " · " +
-      pick("year") + "年" + pick("month") + "月" + pick("day") + "日";
+    return (
+      pick("dayPeriod") +
+      pick("hour") +
+      ":" +
+      pick("minute") +
+      " · " +
+      pick("year") +
+      "年" +
+      pick("month") +
+      "月" +
+      pick("day") +
+      "日"
+    );
   }
 
   // ==========================================
   // 3. 文字列ヘルパと折り返し（禁則処理つき）
   // ==========================================
-  var NO_LINE_START = "、。，．！？：；）」』】〉》ー〜…‥・ゝゞ々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
+  var NO_LINE_START =
+    "、。，．！？：；）」』】〉》ー〜…‥・ゝゞ々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
   var NO_LINE_END = "（「『【〈《";
 
   // 末尾の1文字（コードポイント）を返す
@@ -148,7 +161,7 @@ var NisetsuiCore = (function () {
           continue;
         }
         lines.push(line);
-        line = (ch === " " || ch === "　") ? "" : ch;
+        line = ch === " " || ch === "　" ? "" : ch;
       }
       if (line !== "" || lines.length === 0) lines.push(line);
     }
@@ -175,9 +188,18 @@ var NisetsuiCore = (function () {
 
   // 本文行数から画像の高さを決める
   function computeImageHeight(lineCount) {
-    var contentH = PAD + AVATAR_SIZE + 30 +
-      lineCount * BODY_LINE_HEIGHT + 30 +
-      TIME_H + 22 + 2 + 20 + COUNTS_H + PAD;
+    var contentH =
+      PAD +
+      AVATAR_SIZE +
+      30 +
+      lineCount * BODY_LINE_HEIGHT +
+      30 +
+      TIME_H +
+      22 +
+      2 +
+      20 +
+      COUNTS_H +
+      PAD;
     return CARD_MARGIN * 2 + contentH;
   }
 
@@ -246,7 +268,12 @@ var NisetsuiCore = (function () {
   // 表示数アイコンを描く
   function drawViewsIcon(ctx, x, y) {
     var base = y + 36;
-    var bars = [[6, 12], [15, 21], [24, 9], [33, 27]];
+    var bars = [
+      [6, 12],
+      [15, 21],
+      [24, 9],
+      [33, 27],
+    ];
     for (var i = 0; i < bars.length; i++) {
       ctx.fillRect(x + bars[i][0], base - bars[i][1], 5, bars[i][1]);
     }
@@ -272,7 +299,9 @@ var NisetsuiCore = (function () {
 
     var probe = createCanvas(1, 1).getContext("2d");
     probe.font = BODY_SIZE + 'px "' + FONT_REGULAR + '"';
-    function measure(s) { return probe.measureText(s).width; }
+    function measure(s) {
+      return probe.measureText(s).width;
+    }
     var lines = clampBodyLines(wrapText(input.text, CONTENT_W, measure), CONTENT_W, measure);
 
     var height = computeImageHeight(lines.length);
@@ -282,8 +311,14 @@ var NisetsuiCore = (function () {
     // 🃏 カード地（角丸＋枠線）
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, IMAGE_WIDTH, height);
-    roundRectPath(ctx, CARD_MARGIN, CARD_MARGIN,
-      IMAGE_WIDTH - CARD_MARGIN * 2, height - CARD_MARGIN * 2, CARD_RADIUS);
+    roundRectPath(
+      ctx,
+      CARD_MARGIN,
+      CARD_MARGIN,
+      IMAGE_WIDTH - CARD_MARGIN * 2,
+      height - CARD_MARGIN * 2,
+      CARD_RADIUS,
+    );
     ctx.fillStyle = BG;
     ctx.fill();
     ctx.strokeStyle = BORDER;
@@ -355,7 +390,7 @@ var NisetsuiCore = (function () {
       { draw: drawReplyIcon, value: counts.replies },
       { draw: drawRetweetIcon, value: counts.retweets },
       { draw: drawHeartIcon, value: counts.likes },
-      { draw: drawViewsIcon, value: counts.views }
+      { draw: drawViewsIcon, value: counts.views },
     ];
     var groupW = CONTENT_W / items.length;
     ctx.font = COUNT_SIZE + 'px "' + FONT_REGULAR + '"';
@@ -386,7 +421,7 @@ var NisetsuiCore = (function () {
     return {
       hue: hash,
       hue2: (hash + 40) % 360,
-      initial: chars[0] || "?"
+      initial: chars[0] || "?",
     };
   }
 
@@ -413,7 +448,9 @@ var NisetsuiCore = (function () {
   // ==========================================
   // ユーザー名を正規化する（前後の空白と先頭の @ を取り除く）
   function normalizeUsername(raw) {
-    return String(raw == null ? "" : raw).trim().replace(/^@+/, "");
+    return String(raw == null ? "" : raw)
+      .trim()
+      .replace(/^@+/, "");
   }
 
   // カウント欄の文字列を読む（空欄・不正値・負数は既定値）
@@ -428,8 +465,9 @@ var NisetsuiCore = (function () {
   // avatar があればその画像、無ければ discriminator / ID から既定アイコンを選ぶ
   function discordAvatarUrl(user, size) {
     if (user.avatar) {
-      return "https://cdn.discordapp.com/avatars/" + user.id + "/" + user.avatar +
-        ".png?size=" + size;
+      return (
+        "https://cdn.discordapp.com/avatars/" + user.id + "/" + user.avatar + ".png?size=" + size
+      );
     }
     var idx;
     if (!user.discriminator || user.discriminator === "0") {
@@ -483,7 +521,7 @@ var NisetsuiCore = (function () {
     fallbackAvatar: fallbackAvatar,
     normalizeUsername: normalizeUsername,
     parseCountValue: parseCountValue,
-    discordAvatarUrl: discordAvatarUrl
+    discordAvatarUrl: discordAvatarUrl,
   };
 })();
 

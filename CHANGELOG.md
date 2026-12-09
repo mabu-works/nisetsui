@@ -2,6 +2,15 @@
 
 更新履歴はこのファイルに記録します。見出しは `v版（YYYY-MM-DD）`、分類は 追加 / 変更 / 修正 / 削除 を使います。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形とディレクトリ構造の見直し（機能・文言・公開URLの変更なし）。整形設定として densha と同じ `.prettierrc.json`（printWidth 100、インデント2、ダブルクォート、セミコロンあり、末尾カンマ）と `.editorconfig` を追加し、HTML / CSS / JavaScript / JSON / YAML の全ファイルを Prettier で整形した。ロジックと期待値は変更なし（単体テスト21件は整形後も全パス）。
+- テスト置き場を `test/` から `tests/` に改名し、sabasute と同じ型に揃えた（`package.json` の test スクリプトも追随）。
+- Service Worker のキャッシュ名を `nisetsui-v2` から `nisetsui-v2.0.1` に更新（資産の内容が整形で変わるため。旧キャッシュは activate 時に削除される）。
+- Windows版は対象外のため 1.0.0 のまま。
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

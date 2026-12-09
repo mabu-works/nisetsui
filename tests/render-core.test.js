@@ -70,15 +70,15 @@ test("formatCount: 不正値は 0、小数は切り捨て", () => {
 test("formatTweetTimestamp: 午前・午後・深夜の表記", () => {
   assert.equal(
     Core.formatTweetTimestamp(new Date("2026-11-24T09:05:00+09:00")),
-    "午前9:05 · 2026年11月24日"
+    "午前9:05 · 2026年11月24日",
   );
   assert.equal(
     Core.formatTweetTimestamp(new Date("2026-01-02T15:07:00+09:00")),
-    "午後3:07 · 2026年1月2日"
+    "午後3:07 · 2026年1月2日",
   );
   assert.equal(
     Core.formatTweetTimestamp(new Date("2026-01-02T00:30:00+09:00")),
-    "午前0:30 · 2026年1月2日"
+    "午前0:30 · 2026年1月2日",
   );
 });
 
@@ -177,7 +177,7 @@ test("discordAvatarUrl: カスタムアバターがある場合", () => {
   const user = { id: "123456789012345678", avatar: "abcdef", discriminator: "0" };
   assert.equal(
     Core.discordAvatarUrl(user, 1024),
-    "https://cdn.discordapp.com/avatars/123456789012345678/abcdef.png?size=1024"
+    "https://cdn.discordapp.com/avatars/123456789012345678/abcdef.png?size=1024",
   );
 });
 
@@ -185,16 +185,16 @@ test("discordAvatarUrl: 既定アイコン（新方式は ID から、旧方式�
   // 4194304 = 2^22 → (id >> 22) % 6 = 1
   assert.equal(
     Core.discordAvatarUrl({ id: "4194304", avatar: null, discriminator: "0" }, 1024),
-    "https://cdn.discordapp.com/embed/avatars/1.png"
+    "https://cdn.discordapp.com/embed/avatars/1.png",
   );
   assert.equal(
     Core.discordAvatarUrl({ id: "4194304", avatar: null }, 1024),
-    "https://cdn.discordapp.com/embed/avatars/1.png"
+    "https://cdn.discordapp.com/embed/avatars/1.png",
   );
   // 1234 % 5 = 4
   assert.equal(
     Core.discordAvatarUrl({ id: "1", avatar: null, discriminator: "1234" }, 1024),
-    "https://cdn.discordapp.com/embed/avatars/4.png"
+    "https://cdn.discordapp.com/embed/avatars/4.png",
   );
 });
 
@@ -207,14 +207,21 @@ function loadNapiCanvas() {
     "/home/hatch/workspace/fake-tweet-bot/node_modules/@napi-rs/canvas",
   ];
   for (const c of candidates) {
-    try { return require(c); } catch (e) { /* 次の候補へ */ }
+    try {
+      return require(c);
+    } catch (e) {
+      /* 次の候補へ */
+    }
   }
   return null;
 }
 
 test("ヘッドレス描画: 幅1200・高さは行数どおり・地と枠線の色", (t) => {
   const napi = loadNapiCanvas();
-  if (!napi) { t.skip("@napi-rs/canvas が無い環境"); return; }
+  if (!napi) {
+    t.skip("@napi-rs/canvas が無い環境");
+    return;
+  }
   const { createCanvas, GlobalFonts } = napi;
   const fontsDir = path.join(__dirname, "..", "fonts");
   GlobalFonts.registerFromPath(path.join(fontsDir, "NotoSansJP-Regular.ttf"), "NotoJP");
@@ -226,14 +233,17 @@ test("ヘッドレス描画: 幅1200・高さは行数どおり・地と枠線�
   assert.equal(avatar.height, 630);
 
   const text = "新しいWebメーカーを作りました。ブラウザだけでツイート風の画像が作れます";
-  const rendered = Core.renderTweetImage({
-    text,
-    displayName: "まぶ",
-    username: "xx_mabu_xx",
-    date: new Date("2026-11-24T09:05:00+09:00"),
-    counts: { replies: 12, retweets: 48, likes: 326, views: 15234 },
-    avatar,
-  }, factory);
+  const rendered = Core.renderTweetImage(
+    {
+      text,
+      displayName: "まぶ",
+      username: "xx_mabu_xx",
+      date: new Date("2026-11-24T09:05:00+09:00"),
+      counts: { replies: 12, retweets: 48, likes: 326, views: 15234 },
+      avatar,
+    },
+    factory,
+  );
 
   assert.equal(rendered.width, 1200);
   // 期待行数は実フォント計測で本文を折り返して求める
@@ -248,8 +258,10 @@ test("ヘッドレス描画: 幅1200・高さは行数どおり・地と枠線�
   assert.deepEqual(px(0, 0), [0, 0, 0, 255]);
   // カード左端の枠線は #2f3336 付近（アンチエイリアスを許容）
   const edge = px(Core.CARD_MARGIN, Math.floor(rendered.height / 2));
-  assert.ok(Math.abs(edge[0] - 0x2f) <= 8 && Math.abs(edge[1] - 0x33) <= 8 && Math.abs(edge[2] - 0x36) <= 8,
-    "border pixel: " + edge.join(","));
+  assert.ok(
+    Math.abs(edge[0] - 0x2f) <= 8 && Math.abs(edge[1] - 0x33) <= 8 && Math.abs(edge[2] - 0x36) <= 8,
+    "border pixel: " + edge.join(","),
+  );
   // PNG として書き出せる
   const png = rendered.toBuffer("image/png");
   assert.equal(png[0], 0x89);
