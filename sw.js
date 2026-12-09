@@ -1,9 +1,9 @@
 // ==========================================
-// 📦 Fake Tweet Webメーカー Service Worker
+// Fake Tweet Webメーカー Service Worker
 // フォント含め殻をキャッシュしてオフラインでも動くようにする。
 // ==========================================
 
-const CACHE = "nisetsui-v1";
+const CACHE = "nisetsui-v2";
 const CORE = [
   "/",
   "/index.html",
@@ -17,14 +17,14 @@ const CORE = [
   "/fonts/NotoSansJP-Bold.ttf",
 ];
 
-// 📥 インストール時に殻をキャッシュする
+// インストール時に殻をキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
   );
 });
 
-// 🧹 古いキャッシュを削除する
+// 古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
@@ -33,7 +33,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// 🌐 キャッシュがあれば即返し、通信できれば最新版を保存する
+// キャッシュがあれば即返し、通信できれば最新版を保存する
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;

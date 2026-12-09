@@ -4,7 +4,7 @@ X（旧Twitter）風の投稿カード画像をブラウザだけで作れるメ
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0（Web版。Windows版は 1.0.0 のまま） |
 | 状態 | 公開中 |
 | 稼働先 | [nisetsui.vercel.app](https://nisetsui.vercel.app) |
 | 実装 | HTML / CSS / JavaScript（Canvas）＋ Windows 版（.NET 8 / WinForms） |

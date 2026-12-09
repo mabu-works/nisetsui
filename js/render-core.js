@@ -1,6 +1,6 @@
 "use strict";
 // ==========================================
-// 🐦 Fake Tweet Webメーカー — 描画ロジック中核
+// Fake Tweet Webメーカー — 描画ロジック中核
 // X ダークモード風カードの描画に必要な純ロジックを、DOM に触れない形で
 // 集めたモジュール。ブラウザでは app.js の前に読み込まれて
 // グローバル `NisetsuiCore` になり、Node ではテストから require される。
@@ -11,7 +11,7 @@
 var NisetsuiCore = (function () {
 
   // ==========================================
-  // 📐 1. レイアウト定数
+  // 1. レイアウト定数
   // ==========================================
   var IMAGE_WIDTH = 1200;
 
@@ -45,9 +45,9 @@ var NisetsuiCore = (function () {
   var MAX_TEXT_LENGTH = 300;
 
   // ==========================================
-  // 🔢 2. フォーマット
+  // 2. フォーマット
   // ==========================================
-  // 🔢 数を X 式（万・億）に整形する
+  // 数を X 式（万・億）に整形する
   function formatCount(n) {
     if (!Number.isFinite(n) || n < 0) return "0";
     var v = Math.floor(n);
@@ -66,7 +66,7 @@ var NisetsuiCore = (function () {
     return s2 + "億";
   }
 
-  // 🕐 日時をツイート表示形式にする（例: 午前9:05 · 2026年11月24日）
+  // 日時をツイート表示形式にする（例: 午前9:05 · 2026年11月24日）
   function formatTweetTimestamp(date) {
     var parts = new Intl.DateTimeFormat("ja-JP", {
       timeZone: "Asia/Tokyo",
@@ -88,30 +88,30 @@ var NisetsuiCore = (function () {
   }
 
   // ==========================================
-  // 📝 3. 文字列ヘルパと折り返し（禁則処理つき）
+  // 3. 文字列ヘルパと折り返し（禁則処理つき）
   // ==========================================
   var NO_LINE_START = "、。，．！？：；）」』】〉》ー〜…‥・ゝゞ々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
   var NO_LINE_END = "（「『【〈《";
 
-  // 🔤 末尾の1文字（コードポイント）を返す
+  // 末尾の1文字（コードポイント）を返す
   function lastCodePoint(text) {
     var chars = Array.from(text);
     return chars[chars.length - 1];
   }
 
-  // 🔤 末尾の1文字（コードポイント）を除く
+  // 末尾の1文字（コードポイント）を除く
   function dropLastCodePoint(text) {
     var chars = Array.from(text);
     chars.pop();
     return chars.join("");
   }
 
-  // 🔤 文字数を数える（サロゲートペア対応）
+  // 文字数を数える（サロゲートペア対応）
   function codePointLength(text) {
     return Array.from(text).length;
   }
 
-  // 📝 禁則処理つきで折り返す。measure は文字列幅を返す関数
+  // 禁則処理つきで折り返す。measure は文字列幅を返す関数
   function wrapText(text, maxWidth, measure) {
     var lines = [];
     var paragraphs = text.split(/\r?\n/);
@@ -155,7 +155,7 @@ var NisetsuiCore = (function () {
     return lines;
   }
 
-  // ✂️ 幅に収まるよう末尾を「…」で切る
+  // 幅に収まるよう末尾を「…」で切る
   function truncateToWidth(text, maxWidth, measure) {
     if (measure(text) <= maxWidth) return text;
     var s = text;
@@ -163,7 +163,7 @@ var NisetsuiCore = (function () {
     return s + "…";
   }
 
-  // ✂️ 本文行数が上限を超えたら、最終行を「…」で締めて切り詰める
+  // 本文行数が上限を超えたら、最終行を「…」で締めて切り詰める
   function clampBodyLines(lines, maxWidth, measure) {
     if (lines.length <= MAX_BODY_LINES) return lines;
     var kept = lines.slice(0, MAX_BODY_LINES);
@@ -173,7 +173,7 @@ var NisetsuiCore = (function () {
     return kept;
   }
 
-  // 📐 本文行数から画像の高さを決める
+  // 本文行数から画像の高さを決める
   function computeImageHeight(lineCount) {
     var contentH = PAD + AVATAR_SIZE + 30 +
       lineCount * BODY_LINE_HEIGHT + 30 +
@@ -182,9 +182,9 @@ var NisetsuiCore = (function () {
   }
 
   // ==========================================
-  // 🖌️ 4. 描画ヘルパ（角丸・アイコン）
+  // 4. 描画ヘルパ（角丸・アイコン）
   // ==========================================
-  // 🖌️ 角丸矩形のパスを作る
+  // 角丸矩形のパスを作る
   function roundRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -199,7 +199,7 @@ var NisetsuiCore = (function () {
     ctx.closePath();
   }
 
-  // 💬 返信アイコンを描く（40×40 基準、左上が x, y）
+  // 返信アイコンを描く（40×40 基準、左上が x, y）
   function drawReplyIcon(ctx, x, y) {
     roundRectPath(ctx, x + 4, y + 5, 32, 24, 9);
     ctx.stroke();
@@ -210,7 +210,7 @@ var NisetsuiCore = (function () {
     ctx.stroke();
   }
 
-  // 🔁 リポストアイコンを描く
+  // リポストアイコンを描く
   function drawRetweetIcon(ctx, x, y) {
     ctx.beginPath();
     ctx.moveTo(x + 7, y + 11);
@@ -230,7 +230,7 @@ var NisetsuiCore = (function () {
     ctx.stroke();
   }
 
-  // ❤️ いいねアイコンを描く
+  // いいねアイコンを描く
   function drawHeartIcon(ctx, x, y) {
     ctx.beginPath();
     ctx.moveTo(x + 20, y + 34);
@@ -243,7 +243,7 @@ var NisetsuiCore = (function () {
     ctx.stroke();
   }
 
-  // 📊 表示数アイコンを描く
+  // 表示数アイコンを描く
   function drawViewsIcon(ctx, x, y) {
     var base = y + 36;
     var bars = [[6, 12], [15, 21], [24, 9], [33, 27]];
@@ -253,11 +253,11 @@ var NisetsuiCore = (function () {
   }
 
   // ==========================================
-  // 🎨 5. 描画本体
+  // 5. 描画本体
   // ==========================================
-  // 🎨 ツイート画像を描いて返す
+  // ツイート画像を描いて返す
   // input: { text, displayName, username, date: Date,
-  //          counts: {replies, retweets, likes, views}, avatar: Image|Canvas }
+  // counts: {replies, retweets, likes, views}, avatar: Image|Canvas }
   // createCanvas: (width, height) => canvas
   // 戻り値: canvas（幅1200、高さは本文行数に応じて可変）
   function renderTweetImage(input, createCanvas) {
@@ -292,7 +292,7 @@ var NisetsuiCore = (function () {
 
     var top = CARD_MARGIN + PAD;
 
-    // 🖼️ アバター（円形クリップ + cover 切り抜き）
+    // アバター（円形クリップ + cover 切り抜き）
     var ax = CONTENT_X;
     var ay = top;
     ctx.save();
@@ -308,7 +308,7 @@ var NisetsuiCore = (function () {
     ctx.drawImage(img, ax + (AVATAR_SIZE - dw) / 2, ay + (AVATAR_SIZE - dh) / 2, dw, dh);
     ctx.restore();
 
-    // 🏷️ 表示名（太字）と @ユーザー名（はみ出す場合は「…」で切る）
+    // 表示名（太字）と @ユーザー名（はみ出す場合は「…」で切る）
     var nameX = ax + AVATAR_SIZE + 24;
     var nameMaxW = CONTENT_X + CONTENT_W - nameX;
     ctx.textAlign = "left";
@@ -327,7 +327,7 @@ var NisetsuiCore = (function () {
 
     top += AVATAR_SIZE + 30;
 
-    // 📝 本文
+    // 本文
     ctx.font = BODY_SIZE + 'px "' + FONT_REGULAR + '"';
     ctx.fillStyle = TEXT;
     lines.forEach(function (line, i) {
@@ -335,13 +335,13 @@ var NisetsuiCore = (function () {
     });
     top += lines.length * BODY_LINE_HEIGHT + 30;
 
-    // 🕐 時刻
+    // 時刻
     ctx.font = TIME_SIZE + 'px "' + FONT_REGULAR + '"';
     ctx.fillStyle = GRAY;
     ctx.fillText(formatTweetTimestamp(input.date), CONTENT_X, top + 34);
     top += TIME_H + 22;
 
-    // ➖ 区切り線
+    // 区切り線
     ctx.strokeStyle = BORDER;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -350,7 +350,7 @@ var NisetsuiCore = (function () {
     ctx.stroke();
     top += 2 + 20;
 
-    // 🔢 カウント行（アイコン＋整形済み数値）
+    // カウント行（アイコン＋整形済み数値）
     var items = [
       { draw: drawReplyIcon, value: counts.replies },
       { draw: drawRetweetIcon, value: counts.retweets },
@@ -374,9 +374,9 @@ var NisetsuiCore = (function () {
   }
 
   // ==========================================
-  // 🖼️ 6. 代替アバター（表示名からの自動生成）
+  // 6. 代替アバター（表示名からの自動生成）
   // ==========================================
-  // 🎲 表示名から代替アバターの色と頭文字を決める（ハッシュで決定的）
+  // 表示名から代替アバターの色と頭文字を決める（ハッシュで決定的）
   function fallbackAvatarSpec(displayName) {
     var chars = Array.from(displayName);
     var hash = 0;
@@ -390,7 +390,7 @@ var NisetsuiCore = (function () {
     };
   }
 
-  // 🖼️ アバター未指定時に使う 630×630 の代替画像を描く
+  // アバター未指定時に使う 630×630 の代替画像を描く
   function fallbackAvatar(displayName, createCanvas) {
     var size = 630;
     var spec = fallbackAvatarSpec(displayName);
@@ -409,14 +409,14 @@ var NisetsuiCore = (function () {
   }
 
   // ==========================================
-  // 🧩 7. 入力の正規化
+  // 7. 入力の正規化
   // ==========================================
-  // 🏷️ ユーザー名を正規化する（前後の空白と先頭の @ を取り除く）
+  // ユーザー名を正規化する（前後の空白と先頭の @ を取り除く）
   function normalizeUsername(raw) {
     return String(raw == null ? "" : raw).trim().replace(/^@+/, "");
   }
 
-  // 🔢 カウント欄の文字列を読む（空欄・不正値・負数は既定値）
+  // カウント欄の文字列を読む（空欄・不正値・負数は既定値）
   function parseCountValue(raw, fallback) {
     if (raw == null || String(raw).trim() === "") return fallback;
     var n = parseInt(raw, 10);
@@ -424,7 +424,7 @@ var NisetsuiCore = (function () {
     return n;
   }
 
-  // 🔍 Discord アイコン画像の URL を作る
+  // Discord アイコン画像の URL を作る
   // avatar があればその画像、無ければ discriminator / ID から既定アイコンを選ぶ
   function discordAvatarUrl(user, size) {
     if (user.avatar) {
